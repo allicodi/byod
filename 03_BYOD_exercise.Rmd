@@ -144,7 +144,7 @@ this sidebar so they appear beside the results.
 Column
 -------------------------------------
 
-### Results for the current selection
+### Select the rows {data-height=420}
 
 **TODO 5:** Complete `selected_data` so it uses `input$practice_study` and
 `input$practice_msd` to select rows. When "All studies" is selected, keep all
@@ -152,19 +152,32 @@ studies. When the checkbox is checked, keep rows with `MSD == 1`.
 
 ```{r}
 selected_data <- reactive({
+  req(input$practice_study)  # wait until the controls have values
   d <- my_data
   # Add the study and MSD selection steps here.
   d
 })
 ```
 
-**TODO 6:** Create two outputs that call `selected_data()`:
+**TODO 6:** Create two outputs that call `selected_data()`, one in each box
+below:
 
-- A `renderPlotly({ ... })` plot of age versus HAZ for the selected cases
 - A `renderText({ ... })` count using `nrow(selected_data())`
+- A `renderPlotly({ ... })` plot of age versus HAZ for the selected cases
 
 You can adapt your Plotly code from TODO 2. Use `req(nrow(d) > 0)` before
-plotting so an empty selection does not cause an error.
+plotting so an empty selection does not cause an error. Each output gets its
+own `###` box so flexdashboard can size it.
+
+### Records in current selection {data-height=120}
+
+```{r}
+# renderText({
+#   paste("Records in current selection:", nrow(selected_data()))
+# })
+```
+
+### Age and baseline HAZ for the selected cases {data-height=500}
 
 ```{r}
 # renderPlotly({
@@ -172,10 +185,6 @@ plotting so an empty selection does not cause an error.
 #   req(nrow(d) > 0)
 #   p <- ggplot(d, aes(...)) + ...
 #   ggplotly(p)
-# })
-
-# renderText({
-#   paste("Records in current selection:", nrow(selected_data()))
 # })
 ```
 

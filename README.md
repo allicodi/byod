@@ -13,6 +13,7 @@ For a real-world example built with these tools, see the
 | `01_flexdashboard_static.Rmd` | Part 1: layout syntax, value boxes, ggplot, plotly, and DT in a static dashboard | Click **Knit** |
 | `02_flexdashboard_shiny.Rmd` | Part 2: adding Shiny inputs, `reactive()`, and `render*()` functions | Click **Run Document** |
 | `03_BYOD_exercise.Rmd` | Hands-on exercise: build your own dashboard by completing the `TODO` chunks | Click **Run Document** |
+| `03_BYOD_exercise_answer_key.Rmd` | Completed version of the exercise, with one working solution for each `TODO` | Click **Run Document** |
 | `simulate_data.R` | Creates the simulated practice dataset `data/ipd_sim.Rds` | `source("simulate_data.R")` |
 
 ## Getting started
