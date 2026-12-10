@@ -87,25 +87,16 @@ would be difficult to present in a static figure, table, or report:
 - **Sharing with non-R users** — collaborators can explore the dashboard in a
   web browser without knowing how to use R.
 
-### Dashboards look fancy, but the tools are familiar
+### The tools are familiar
 
 A flexdashboard is an R Markdown document that arranges a collection of figures, tables, and text into an interactive layout. If you’ve made figures in an R Markdown report, you already have the skills to start making a dashboard.
 
-### {data-width=180}
+### Example: the IPD co-etiology dashboard {data-width=300}
 
-```{r}
-# knitr::image_uri() base64-encodes the GIF so it is embedded directly in the
-# HTML file — no external file path needed after knitting.
-gif_path <- "figures/duck_dance.gif"
-if (file.exists(gif_path)) {
-  knitr::asis_output(
-    paste0('<img src="', knitr::image_uri(gif_path),
-           '" style="max-width:100%;max-height:180px;display:block;margin:auto;">')
-  )
-} else {
-  cat("*Place duck_dance.gif in the figures/ folder*")
-}
-```
+The examples in this lesson are modeled on the
+[IPD co-etiology dashboard](https://allison-codi-co-etiology-dashboard.share.connect.posit.cloud/), which uses the same
+page, row, and box structure, the same packages, and Shiny controls. The data in
+this lesson are simulated.
 
 Row {data-height=325}
 -------------------------------------
@@ -251,7 +242,7 @@ Then a code chunk inside the box:
 ```
 
 The hierarchy is always: **Page → Row → Box**. This is the exact structure
-used in the real co-etiology dashboard.
+used in the [IPD co-etiology dashboard](https://allison-codi-co-etiology-dashboard.share.connect.posit.cloud/).
 
 ### Row and column options
 
@@ -571,7 +562,7 @@ ggplot(age_df, aes(x = age, fill = status, color = status)) +
 ```
 
 If you want the user to **choose** which study to display rather than seeing all five
-at once, that requires Shiny. Part 2 shows exactly how the real dashboard implements
+at once, that requires Shiny. Part 2 shows exactly how the co-etiology dashboard implements
 that pattern.
 
 
@@ -585,7 +576,7 @@ Row {data-height=100}
 
 `plotly` and `DT` are **htmlwidgets**: they embed their own JavaScript in the knitted HTML.
 Hover tooltips, zoom, sort, and column filters all run in the browser with no R session.
-This is exactly how the static portions of the real co-etiology dashboard work.
+This is exactly how the static portions of the co-etiology dashboard work.
 
 Row {data-height=460}
 -------------------------------------
@@ -619,9 +610,9 @@ ggplotly(p, tooltip = "text") %>%
   layout(margin = list(l = 150))
 ```
 
-### How this matches the real dashboard
+### How this matches the co-etiology dashboard
 
-This is structurally identical to the Pathogen Prevalence tab in the real dashboard:
+This is structurally identical to the Pathogen Prevalence tab in the co-etiology dashboard:
 
 ```r
 # 1. Compute prevalence as a sorted data frame

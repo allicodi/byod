@@ -60,7 +60,7 @@ study_colors <- c(
   MALED = "#ED0000"
 )
 
-# ── Shared helper — the filter_base() pattern from the real dashboard ───────
+# ── Shared helper — the filter_base() pattern from the co-etiology dashboard ───────
 # A plain R function: easy to read, test, and reuse across tabs.
 # Accepts plain arguments (not reactive values) — called inside reactive().
 filter_base <- function(data, msd_only, study_sel) {
@@ -70,7 +70,7 @@ filter_base <- function(data, msd_only, study_sel) {
   d
 }
 
-# Shared ggplot theme — mirrors base_theme() in the real dashboard
+# Shared ggplot theme — mirrors base_theme() in the co-etiology dashboard
 base_theme <- function() {
   theme_minimal(base_size = 13) +
     theme(
@@ -105,20 +105,6 @@ The plotly and DT interactivity in Part 1 let users interact with results that w
 - Make one selection that updates plots and tables across multiple tabs
 
 Adding `runtime: shiny` lets the dashboard respond to those choices while it runs.
-
-### {data-width=180}
-
-```{r}
-gif_path <- "figures/cluster_fire.gif"
-if (file.exists(gif_path)) {
-  knitr::asis_output(
-    paste0('<img src="', knitr::image_uri(gif_path),
-           '" style="max-width:100%;max-height:180px;display:block;margin:auto;">')
-  )
-} else {
-  cat("*Place cluster_fire.gif in the figures/ folder*")
-}
-```
 
 ### What Shiny adds: one line in the YAML
 
@@ -494,7 +480,7 @@ Example 3: Age Distribution {data-icon="fa-chart-area"}
 Row {data-height=80}
 -------------------------------------
 
-### How does age at presentation vary by attribution status? — mirrors the real Age Distributions tab
+### How does age at presentation vary by attribution status? — mirrors the Age Distributions tab of the co-etiology dashboard
 
 Row {data-height=200}
 -------------------------------------
