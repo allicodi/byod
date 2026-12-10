@@ -3,9 +3,6 @@
 A beginner-friendly, hands-on lesson on building interactive dashboards in R with
 **flexdashboard**, **plotly**, **DT**, and **Shiny**.
 
-Developed by Allison Codi, MSPH (Emory University Rollins School of Public Health).
-First presented at the RSPH Staff Connect & Learn seminar, December 10, 2026.
-
 For a real-world example built with these tools, see the
 [IPD co-etiology dashboard](https://allison-codi-co-etiology-dashboard.share.connect.posit.cloud/).
 
@@ -47,11 +44,9 @@ draw any scientific conclusions.
 ## Sharing your dashboard
 
 - **Static dashboards** (Part 1) knit to a single self-contained `.html` file that
-  can be emailed or posted. Any data shown in plots or tables can be extracted from
-  the file, so do not embed identifiable or restricted data.
+  can be emailed or posted. Any data shown in plots or tables can be extracted from the file, so do not embed identifiable or restricted data.
 - **Shiny dashboards** (Parts 2 and 3) need a server running R, such as
-  [Posit Connect Cloud](https://connect.posit.cloud/). Content on free hosting plans
-  is public; use an approved private option for sensitive data.
+  [Posit Connect Cloud](https://connect.posit.cloud/). Content on free hosting plans is public; use an approved private option for sensitive data.
 
 ## Further resources
 
